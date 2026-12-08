@@ -1,15 +1,9 @@
-[package]
-name = "Bari"
-version = "0.1.0"
-edition = "2024"
-build = "build.rs"
-
-[dependencies]
-slint = "1.19.1"
-
-[build-dependencies]
-slint-build = "1.14"
-
+[workspace]
+resolver = "3"
+members = [
+    "crates/bari-app",
+    "crates/bari-core",
+]
 
 [profile.release]
 lto = true

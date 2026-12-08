@@ -54,11 +54,3 @@ jobs:
 
       - name: Test
         run: cargo test --locked
-
-      - name: Build
-        run: cargo build --release --locked
-      
-      - name: Check
-        run: cargo check --locked
-
-      
