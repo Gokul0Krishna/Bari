@@ -1,4 +1,4 @@
-use rusqlite::{Connnection, Result, parmas};
+use rusqlite::Connection;
 
 struct Basic {
     id: i32,
@@ -8,7 +8,7 @@ struct Basic {
 }
 
 fn create(){
-    let conn = Connection::open_in_memory()?;
+    let conn = Connection::open_in_memory().expect("falild to make a connection");
 
     conn.execute(
         "CREATE TABLE person (
@@ -18,6 +18,6 @@ fn create(){
             page_no INTEGER,
         )",
         (), 
-    )?;
+    ).expect("falild to create the table");
 }
 
