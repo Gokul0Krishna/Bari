@@ -1,22 +1,24 @@
 use rusqlite::Connection;
+use std::path::Path;
+use std::fs::create_dir_all;
+// struct basic {
+//     id: i32,
+//     loc: String,
+//     name: String,
+//     page_no: i32,
+// }
 
-struct Basic {
-    id: i32,
-    loc: String,
-    name: String,
-    page_no: i32,
-}
-
-fn create(){
-    let conn = Connection::open_in_memory().expect("falild to make a connection");
-
+pub fn initalize_db(){
+    let db_path = Path::new("database/appdata.db");
+    create_dir_all(db_path.parent().expect("no_parent of the path exits")).expect("failed to create dir");
+    let conn = Connection::open(db_path).expect("falild to make a connection");
     conn.execute(
-        "CREATE TABLE person (
-            id   INTEGER PRIMARY KEY,
-            loc TEXT NOT NULL,
-            name TEXT NOT NULL,
-            page_no INTEGER,
-        )",
+        "CREATE TABLE IF NOT EXISTS basic (
+                id INTEGER PRIMARY KEY,
+                loc TEXT NOT NULL,
+                name TEXT NOT NULL,
+                page_no INTEGER
+            )",
         (), 
     ).expect("falild to create the table");
 }
