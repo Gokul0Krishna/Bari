@@ -9,6 +9,7 @@ use std::path::Path;
 // }
 
 pub fn initalize_db() {
+    //  creats a database and the destination folder or does nothing if they already exists
     let db_path = Path::new("database/appdata.db");
     create_dir_all(db_path.parent().expect("no_parent of the path exits"))
         .expect("failed to create dir");
