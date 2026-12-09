@@ -1,0 +1,30 @@
+import { Button, VerticalBox,HorizontalBox } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+
+export component Scan_message inherits Rectangle {
+    callback go-back();
+
+    background: Theme.colors.bg;
+    VerticalBox {
+    
+        Button {
+            text: Theme.dark-mode?  "Back": "Dark Theme";
+            clicked => {root.go-back();}
+        }
+    
+    HorizontalBox {
+        padding: Theme.pad;
+        spacing: 12px;
+
+            Button {
+                text: Theme.dark-mode ? "Dedicated Scan" : "Dark Theme";
+                clicked => { }
+            }
+
+            Button {
+                text: Theme.dark-mode ? "Global Scan" : "Dark Theme";
+                clicked => { }
+            }
+        }
+    }
+}
