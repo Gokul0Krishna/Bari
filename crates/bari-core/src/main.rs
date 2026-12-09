@@ -3,7 +3,7 @@ use std::path::Path;
 fn main() {
     let dp = Path::new("~/Downloads");
     let temp = scan_for_epub(dp);
-    for i in temp{
-        println!("{:?}",i);
+    for i in temp {
+        println!("{:?}", i);
     }
 }

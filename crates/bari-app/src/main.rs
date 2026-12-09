@@ -5,7 +5,6 @@ fn prerequisites() {
     initalize_db();
 }
 
-
 fn main() -> Result<(), slint::PlatformError> {
     prerequisites();
 
