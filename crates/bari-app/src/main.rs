@@ -14,6 +14,5 @@ fn main() -> Result<(), slint::PlatformError> {
     app.on_scan_clicked(|| {
         // let _ = scan_for_epub();
     });
-
-    app.run()
+    app.app.run()
 }

@@ -23,5 +23,13 @@ pub fn initalize_db() {
             )",
         (),
     )
+    .expect("falild to create basic table");
+
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS user (
+                folder_loc TEXT NOT NULL,
+                )",
+        (),
+    )
     .expect("falild to create the table");
 }

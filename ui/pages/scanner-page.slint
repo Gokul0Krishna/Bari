@@ -3,6 +3,8 @@ import { Theme } from "../theme.slint";
 
 export component Scan_message inherits Rectangle {
     callback go-back();
+    callback dedicated-scan();
+    callback general-scan();
 
     background: Theme.colors.bg;
     VerticalBox {
@@ -18,12 +20,12 @@ export component Scan_message inherits Rectangle {
 
             Button {
                 text: Theme.dark-mode ? "Dedicated Scan" : "Dark Theme";
-                clicked => { }
+                clicked => {root.dedicated-scan()}
             }
 
             Button {
                 text: Theme.dark-mode ? "Global Scan" : "Dark Theme";
-                clicked => { }
+                clicked => {root.general-scan()}
             }
         }
     }

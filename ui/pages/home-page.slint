@@ -5,7 +5,7 @@ import { NavIconButton } from "../components/nav-icon-button.slint";
 
 export component HomePage inherits Rectangle {
     callback open-reader();
-    callback scan-clicked();
+    callback open-scanner();
 
     background: Theme.colors.bg;
 
@@ -37,7 +37,7 @@ export component HomePage inherits Rectangle {
 
             Button {
                 text: "Scan";
-                clicked => { root.scan-clicked(); }
+                clicked => { root.open-scanner(); }
             }
         }
     }
