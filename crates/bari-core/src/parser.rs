@@ -1,12 +1,18 @@
-use scan_dir::ScanDir;
+use std::fs;
+use std::path::Path;
 
-pub fn scan_for_epub() {
-    // this scan the device for .epub files
-    ScanDir::dirs()
-        .read(".", |iter| {
-            for (entry, name) in iter {
-                println!("File {:?} has full path {:?}", name, entry.path());
-            }
-        })
-        .unwrap()
+pub fn scan_for_epub(dir_path: &Path) {
+    // if dir_path.exists() {
+    //     if dir_path.is_dir(){
+    //         for i in fs::read_dir(dir_path).expect("failed to read directory"){
+    //             if i
+    //         }
+    //     }
+    // }
+
+    // let paths = fs::read_dir("~/").unwrap();
+
+    // for path in paths {
+    //     println!("Name: {}", path.unwrap().path().display())
+    // }
 }
