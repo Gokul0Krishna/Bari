@@ -4,7 +4,7 @@ use walkdir::WalkDir;
 
 pub fn scan_for_epub(mut dir_path: &Path) -> Vec<PathBuf> {
     let mut matches = Vec::new();
-    if dir_path.is_dir() == false {
+    if !dir_path.is_dir() {
         println!("this has been entered");
         dir_path = Path::new("/home")
     }
