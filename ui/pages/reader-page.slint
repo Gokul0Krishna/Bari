@@ -1,0 +1,25 @@
+// ui/pages/reader-page.slint
+import { Button, VerticalBox } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+
+export component ReaderPage inherits Rectangle {
+    callback go-back();
+
+    background: Theme.colors.bg;
+
+    VerticalBox {
+        padding: Theme.pad;
+        spacing: 12px;
+
+        Button {
+            text: "← Back";
+            clicked => { root.go-back(); }
+        }
+
+        Text {
+            text: "Reader View";
+            color: Theme.colors.text;
+            font-size: 20px;
+        }
+    }
+}

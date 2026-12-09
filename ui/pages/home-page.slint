@@ -1,0 +1,44 @@
+// ui/pages/home-page.slint
+import { Button, HorizontalBox, VerticalBox } from "std-widgets.slint";
+import { Theme } from "../theme.slint";
+import { NavIconButton } from "../components/nav-icon-button.slint";
+
+export component HomePage inherits Rectangle {
+    callback open-reader();
+    callback scan-clicked();
+
+    background: Theme.colors.bg;
+
+    VerticalBox {
+        padding: Theme.pad;
+        spacing: 16px;
+
+        HorizontalBox {
+            Text {
+                text: "Bari";
+                color: Theme.colors.text;
+                font-size: 22px;
+            }
+
+            Button {
+                text: Theme.dark-mode ? "Light Theme" : "Dark Theme";
+                clicked => { Theme.dark-mode = !Theme.dark-mode; }
+            }
+        }
+
+        HorizontalBox {
+            spacing: 12px;
+
+            NavIconButton {
+                label: "Library";
+                // icon: @image-url("../icons/book.svg");
+                clicked => { root.open-reader(); }
+            }
+
+            Button {
+                text: "Scan";
+                clicked => { root.scan-clicked(); }
+            }
+        }
+    }
+}

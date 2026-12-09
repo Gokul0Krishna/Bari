@@ -1,0 +1,35 @@
+import { Theme } from "../theme.slint";
+
+export component NavIconButton inherits Rectangle {
+    in property <string> label;
+    in property <image> icon;
+    callback clicked();
+
+    width: 140px;
+    height: 96px;
+    border-radius: Theme.radius;
+    background: touch.has-hover ? Theme.colors.accent.darker(15%) : Theme.colors.surface;
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    VerticalLayout {
+        alignment: center;
+        spacing: 8px;
+
+        Image {
+            source: root.icon;
+            width: 28px;
+            height: 28px;
+            horizontal-alignment: center;
+        }
+
+        Text {
+            text: root.label;
+            color: Theme.colors.text;
+            horizontal-alignment: center;
+            font-size: 14px;
+        }
+    }
+}

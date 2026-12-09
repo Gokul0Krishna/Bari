@@ -1,6 +1,24 @@
-export component MainWindow inherits Window {
-    Text {
-        text: "hello world";
-        color: green;
+import { HomePage } from "pages/home-page.slint";
+import { ReaderPage } from "pages/reader-page.slint";
+import { Theme } from "theme.slint";
+
+export { Theme }
+
+export component AppWindow inherits Window {
+    title: "Bari";
+    min-width: 640px;
+    min-height: 420px;
+    background: Theme.colors.bg;
+
+    in-out property <int> active-page: 0;
+    callback scan-clicked();
+
+    if active-page == 0 : HomePage {
+        open-reader => { root.active-page = 1; }
+        scan-clicked => { root.scan-clicked(); }
+    }
+
+    if active-page == 1 : ReaderPage {
+        go-back => { root.active-page = 0; }
     }
 }
