@@ -1,12 +1,7 @@
+use super::model::BasicInput;
 use rusqlite::Connection;
 use std::fs::create_dir_all;
 use std::path::Path;
-// struct basic {
-//     id: i32,
-//     loc: String,
-//     name: String,
-//     page_no: i32,
-// }
 
 pub fn db_connect() -> Connection {
     let db_path = Path::new("database/appdata.db");
@@ -20,7 +15,7 @@ pub fn initalize_db(conn: Connection) {
     //  creats a database and the destination folder or does nothing if they already exists
     conn.execute(
         "CREATE TABLE IF NOT EXISTS basic (
-                id INTEGER PRIMARY KEY,
+                id TEXT PRIMARY KEY,
                 loc TEXT NOT NULL,
                 name TEXT NOT NULL,
                 page_no INTEGER
@@ -28,13 +23,14 @@ pub fn initalize_db(conn: Connection) {
         (),
     )
     .expect("falild to create basic table");
+}
+
+pub fn append_values_db(conn: Connection, input: BasicInput) {
     conn.execute(
-        "CREATE TABLE IF NOT EXISTS user (
-                folder_loc TEXT NOT NULL,
-                )",
-        (),
+        "insert into basic values (?1,?2,?3,?4);",
+        (&input.id, &input.loc, &input.name, &input.page_no),
     )
-    .expect("falild to create the table");
+    .expect("failed to insert values");
 }
 
 pub fn disp_db(conn: Connection) {

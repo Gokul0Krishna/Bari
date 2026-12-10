@@ -1,3 +1,17 @@
+use super::model::BasicInput;
+use epub::doc::EpubDoc;
 use std::path::Path;
+use uuid::Uuid;
 
-pub fn extract_loc_data(path: &Path) {}
+pub fn extract_loc_data(path: &Path) -> BasicInput {
+    let doc = EpubDoc::new(path).expect("couldn't open the file");
+    let gloc = path.to_str().expect("failed to convert to string");
+    let gname = doc.mdata("title").unwrap();
+    let input = BasicInput {
+        id: Uuid::new_v4().to_string(),
+        loc: gloc.to_string(),
+        name: gname.value.clone(),
+        page_no: 1,
+    };
+    return input;
+}

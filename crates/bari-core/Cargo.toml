@@ -4,9 +4,11 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+epub = "2.1.6"
 rusdantic = "0.1.0"
 rusdantic-core = "0.1.0"
 rusqlite = { version = "0.43.0", features = ["bundled"] }
 serde = "1.0.230"
 serde_json = "1.0.157"
+uuid = {version = "1.29.3", features = ["v4"]}
 walkdir = "3.1.0"

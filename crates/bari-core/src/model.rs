@@ -1,9 +1,9 @@
-use rusdantic::prelude::*;
+use rusdantic::{prelude::*, types::string};
 
 #[derive(Debug, Clone, Rusdantic)]
 pub struct BasicInput {
-    #[rusdantic(range(min = 1))]
-    pub id: i32,
+    #[rusdantic(trim, length(min = 1, max = 255))]
+    pub id: String,
 
     #[rusdantic(trim, length(min = 1, max = 255))]
     pub loc: String,
