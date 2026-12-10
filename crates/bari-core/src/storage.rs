@@ -1,4 +1,4 @@
-use rusqlite::{Connection};
+use rusqlite::Connection;
 use std::fs::create_dir_all;
 use std::path::Path;
 // struct basic {
@@ -8,7 +8,7 @@ use std::path::Path;
 //     page_no: i32,
 // }
 
-pub fn db_connect()->Connection{
+pub fn db_connect() -> Connection {
     let db_path = Path::new("database/appdata.db");
     create_dir_all(db_path.parent().expect("no_parent of the path exits"))
         .expect("failed to create dir");
@@ -16,8 +16,7 @@ pub fn db_connect()->Connection{
     conn
 }
 
-
-pub fn initalize_db(conn:Connection) {
+pub fn initalize_db(conn: Connection) {
     //  creats a database and the destination folder or does nothing if they already exists
     conn.execute(
         "CREATE TABLE IF NOT EXISTS basic (
@@ -38,12 +37,9 @@ pub fn initalize_db(conn:Connection) {
     .expect("falild to create the table");
 }
 
-
-pub fn disp_db(conn:Connection){
-    let res = conn.prepare(
-        "SELECT * FROM basic;"
-    )
-    .expect("falild to display basic table");
-    println!("{:?}",res);
+pub fn disp_db(conn: Connection) {
+    let res = conn
+        .prepare("SELECT * FROM basic;")
+        .expect("falild to display basic table");
+    println!("{:?}", res);
 }
-

@@ -13,6 +13,4 @@ slint::include_modules!();
 //     app.app.run()
 // }
 
-fn main(){
-
-}
+fn main() {}
