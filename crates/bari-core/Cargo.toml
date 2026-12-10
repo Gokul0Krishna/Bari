@@ -4,5 +4,9 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+rusdantic = "0.1.0"
+rusdantic-core = "0.1.0"
 rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = "1.0.230"
+serde_json = "1.0.157"
 walkdir = "3.1.0"
