@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 epub = "2.1.6"
+rfd = "0.18.0"
 rusdantic = "0.1.0"
 rusdantic-core = "0.1.0"
 rusqlite = { version = "0.43.0", features = ["bundled"] }

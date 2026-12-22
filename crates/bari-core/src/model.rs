@@ -1,4 +1,4 @@
-use rusdantic::{prelude::*, types::string};
+use rusdantic::prelude::*;
 
 #[derive(Debug, Clone, Rusdantic)]
 pub struct BasicInput {
