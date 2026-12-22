@@ -1,7 +1,8 @@
 use super::model::BasicInput;
 use epub::doc::EpubDoc;
-use std::path::Path;
+use std::path::{Path,PathBuf};
 use uuid::Uuid;
+use rfd::FileDialog;
 
 pub fn extract_loc_data(path: &Path) -> BasicInput {
     let doc = EpubDoc::new(path).expect("couldn't open the file");
@@ -14,4 +15,15 @@ pub fn extract_loc_data(path: &Path) -> BasicInput {
         page_no: 1,
     };
     return input;
+}
+
+pub fn select_folder(starting_dir: Option<PathBuf>) -> Option<PathBuf> {
+    let mut dialog = FileDialog::new()
+        .set_title("Select a Folder");
+
+    if let Some(dir) = starting_dir {
+        dialog = dialog.set_directory(dir);
+    }
+
+    dialog.pick_folder()
 }
