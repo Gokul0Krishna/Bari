@@ -37,16 +37,14 @@ pub fn initalize_user_db(conn: &Connection) {
     .expect("falild to create basic table");
 }
 
-
 pub fn append_lib_values(conn: &Connection, input: BasicInput) {
-    // appends vaues to the books database  
+    // appends vaues to the books database
     conn.execute(
         "insert into LIB values (?1,?2,?3,?4);",
         (&input.id, &input.loc, &input.name, &input.page_no),
     )
     .expect("failed to insert values");
 }
-
 
 pub fn disp_db(conn: &Connection) {
     // shows values in the table
