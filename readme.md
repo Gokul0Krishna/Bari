@@ -5,6 +5,4 @@
 
 ## backend
     db - (conn, create, insert)
-    scanner - complete
-    path finder/giver - incomplete
-    
+    scanner - completed but not tested

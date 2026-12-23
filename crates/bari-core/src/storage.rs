@@ -8,8 +8,7 @@ pub fn db_connect() -> Connection {
     let db_path = Path::new("database/appdata.db");
     create_dir_all(db_path.parent().expect("no_parent of the path exits"))
         .expect("failed to create dir");
-    let conn = Connection::open(db_path).expect("falild to make a connection");
-    conn
+    Connection::open(db_path).expect("falild to make a connection")
 }
 
 pub fn initalize_lib_db(conn: &Connection) {

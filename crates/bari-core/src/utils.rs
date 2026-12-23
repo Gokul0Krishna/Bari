@@ -11,13 +11,12 @@ pub fn extract_loc_data(path: &Path) -> BasicInput {
     let doc = EpubDoc::new(path).expect("couldn't open the file");
     let gloc = path.to_str().expect("failed to convert to string");
     let gname = doc.mdata("title").unwrap();
-    let input = BasicInput {
+    BasicInput {
         id: Uuid::new_v4().to_string(),
         loc: gloc.to_string(),
         name: gname.value.clone(),
         page_no: 1,
-    };
-    return input;
+    }
 }
 
 pub fn select_folder() -> Option<PathBuf> {
@@ -31,7 +30,7 @@ pub fn prerequisites() -> Connection {
     let conn = db_connect();
     initalize_lib_db(&conn);
     initalize_user_db(&conn);
-    return conn;
+    conn
 }
 
 pub fn scan(conn: &Connection, methode: bool) {
@@ -43,6 +42,6 @@ pub fn scan(conn: &Connection, methode: bool) {
 
     let file_loc = parse_for_epub(&dir_path);
     for i in file_loc {
-        append_lib_values(&conn, extract_loc_data(&i));
+        append_lib_values(conn, extract_loc_data(&i));
     }
 }

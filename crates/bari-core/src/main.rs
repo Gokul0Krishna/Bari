@@ -1,8 +1,8 @@
 // use bari_core::parser::parse_for_epub;
-use std::path::{Path, PathBuf};
+// use std::path::{Path, PathBuf};
 // use bari_core::storage;
 // use bari_core::utils::extract_loc_data;
-use bari_core::storage::disp_db;
+// use bari_core::storage::disp_db;
 
 // fn on_browse_button_clicked(current_path: &mut Option<PathBuf>) {
 //     let initial = current_path.clone();
@@ -20,5 +20,4 @@ fn main() {
     // println!("{:?}",a);
     // let temp_path = Path::new("/home/gokul/Downloads/readfeed/pg80001-images-3.epub");
     // extract_loc_data(temp_path);
-    disp_db(conn);
 }
