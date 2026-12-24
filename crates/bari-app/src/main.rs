@@ -20,5 +20,9 @@ fn main() -> Result<(), slint::PlatformError> {
         scan(&guard, false);
     });
 
+    app.on_exit_app(|| {
+        std::process::exit(0);
+    });
+
     app.run()
 }

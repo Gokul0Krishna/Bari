@@ -1,15 +1,22 @@
 // ui/pages/reader-page.slint
 import { Button, VerticalBox } from "std-widgets.slint";
 import { Theme } from "../theme.slint";
+import { NavIconButton } from "../components/nav-icon-button.slint";
 
 export component ReaderPage inherits Rectangle {
     callback go-back();
-
+    callback exit_app();
+    
     background: Theme.colors.bg;
 
     VerticalBox {
         padding: Theme.pad;
         spacing: 12px;
+
+        NavIconButton {
+                label: "exit";
+                clicked => { root.exit_app(); }
+            }
 
         Button {
             text: "← Back";

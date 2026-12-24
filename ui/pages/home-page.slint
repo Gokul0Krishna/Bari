@@ -6,6 +6,7 @@ import { NavIconButton } from "../components/nav-icon-button.slint";
 export component HomePage inherits Rectangle {
     callback open-reader();
     callback open-scanner();
+    callback exit_app();
 
     background: Theme.colors.bg;
 
@@ -13,6 +14,11 @@ export component HomePage inherits Rectangle {
         padding: Theme.pad;
         spacing: 16px;
 
+        NavIconButton {
+                label: "exit";
+                clicked => { root.exit_app(); }
+            }
+        
         HorizontalBox {
             Text {
                 text: "Bari";
