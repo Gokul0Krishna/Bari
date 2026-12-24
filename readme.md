@@ -6,3 +6,6 @@
 ## backend
     db - (conn, create, insert)
     scanner - completed but not tested
+    library_scanner - not done
+    library_display - not done
+    

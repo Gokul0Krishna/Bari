@@ -25,11 +25,11 @@ pub fn initalize_lib_db(conn: &Connection) {
     .expect("falild to create basic table");
 }
 
-pub fn initalize_user_db(conn: &Connection) {
+pub fn initalize_acc_db(conn: &Connection) {
     //  creats a database for user info or does nothing if they already exists
     conn.execute(
-        "CREATE TABLE IF NOT EXISTS USER (
-                file_path TEXT,
+        "CREATE TABLE IF NOT EXISTS ACC (
+                file_path TEXT
             )",
         (),
     )

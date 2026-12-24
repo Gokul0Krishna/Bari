@@ -29,7 +29,7 @@ pub fn select_folder() -> Option<PathBuf> {
 pub fn prerequisites() -> Connection {
     let conn = db_connect();
     initalize_lib_db(&conn);
-    initalize_user_db(&conn);
+    initalize_acc_db(&conn);
     conn
 }
 
